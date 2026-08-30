@@ -59,14 +59,24 @@ def _h():
     return {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json"}
 
 
-def athlete_name(aid):
+        def athlete_name(aid):
     if not aid:
         return None
     try:
-        req = urllib.request.Request(SB_URL + "/rest/v1/profiles?id=eq." + aid + "&select=name", headers=_h())
-        d = json.load(urllib.request.urlopen(req, timeout=20))
+        url = SB_URL + "/rest/v1/profiles?id=eq." + aid + "&role=eq.athlete&select=name"
+        print("Consultando Supabase:", url, flush=True)
+
+        req = urllib.request.Request(url, headers=_h())
+        response = urllib.request.urlopen(req, timeout=20)
+        d = json.load(response)
+
+        print("Respuesta Supabase:", d, flush=True)
+
         return d[0]["name"] if d else None
-    except Exception:
+
+    except Exception as e:
+        print("ERROR SUPABASE:", repr(e), flush=True)
+        return None
         return None
 
 
