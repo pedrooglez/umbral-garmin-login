@@ -1,4 +1,7 @@
-flask>=3.0
-gunicorn>=21
-garminconnect>=0.3.11
+# UMBRAL · Garmin sync
+
+garminconnect==0.3.11
+Flask
+gunicorn
 requests>=2.31
+curl_cffi
